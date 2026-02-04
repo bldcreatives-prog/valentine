@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #e6005c;
+      font-size: 32px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 120px;
+      width: 300px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+      left: 0;
+    }
+
+    #no {
+      background-color: #999;
+      color: white;
+      right: 0;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #e6005c;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="showMessage()">Yes</button>
+    <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">No</button>
+  </div>
+
+  <div id="message">
+    💖 Great choice! 💖
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function showMessage() {
+      document.querySelector(".buttons").style.display = "none";
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
